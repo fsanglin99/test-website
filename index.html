@@ -22,6 +22,20 @@
  <button onClick="choiceCars();">B</button> <br><p>
 </div>
 <div id="dog3" class="cat">這是內容區</div>
-
+<footer id="site-footer">
+  <span id="last-updated">最後更新：載入中...</span>
+  <span id="data-status" role="status"></span>
+</footer>
+<script>
+  function renderFooterStatus({ updatedAt, hasData, error }) {
+    const dateEl = document.getElementById("last-updated");
+    const statusEl = document.getElementById("data-status");
+    const parsed = updatedAt ? new Date(updatedAt) : new Date();
+    const formatted = Number.isNaN(parsed.getTime()) ? "未知日期" : parsed.toISOString().slice(0, 10);
+    dateEl.textContent = `最後更新：${formatted}`;
+    statusEl.textContent = error ? "資料載入失敗，顯示備援畫面" : (!hasData ? "目前無可用資料" : "資料正常");
+  }
+  renderFooterStatus({ hasData: true, error: false });
+</script>
 </body>
 </html>
